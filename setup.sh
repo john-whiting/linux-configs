@@ -71,12 +71,12 @@ install_nvim() {
   # Install neovim
   mkdir -p ~/.nvim
 
-  wget -qO- https://github.com/neovim/neovim/releases/download/v0.9.2/nvim-linux64.tar.gz | tar xvz -C ~/.nvim > /dev/null
+  wget -qO- https://github.com/neovim/neovim/releases/download/v0.11.4/nvim-linux-x86_64.tar.gz | tar xvz -C ~/.nvim > /dev/null
 
   check_fail "Failed to install neovim"
 
-  mv ~/.nvim/nvim-linux64/* ~/.nvim
-  rm ~/.nvim/nvim-linux64 -r
+  mv ~/.nvim/nvim-linux-x86_64/* ~/.nvim
+  rm ~/.nvim/nvim-linux-x86_64 -r
 
   # Bind nvim config
   mkdir -p ~/.config
@@ -100,6 +100,12 @@ install_packages() {
 
   # Install ZPlug for ZSH plugins
   curl -sL --proto-redir -all,https https://raw.githubusercontent.com/zplug/installer/master/installer.zsh | zsh
+
+  # Install ZOxide
+  curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
+
+  # Install mise
+  curl https://mise.run | sh
 
   install_nvim
 

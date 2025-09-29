@@ -9,12 +9,12 @@ devc () {
                 then
                         # Strip some comments from the JSON file, then get service.
                         # Your mileage may vary.
-                        service_name=$(cat .devcontainer/devcontainer.json | awk '{ if ($0 ~ /^\s*\/\//) { next }; gsub(/\/\/.*$/, ""); print }' | yq '.service')
-                        container_name=$(echo "$compose_file_data" | yq ".services[\"$service_name\"].container_name")
+                        service_name=$(cat .devcontainer/devcontainer.json | awk '{ if ($0 ~ /^\s*\/\//) { next }; gsub(/\/\/.*$/, ""); print }' | yq '.service' -r)
+                        container_name=$(echo "$compose_file_data" | yq ".services[\"$service_name\"].container_name" -r)
                         echo "Found service '$service_name' with container name '$container_name'"
                 fi
-                container_state=$(docker ps -a --filter name="$container_name" --format=json | yq '.State')
-                if [[ "$container_state" = "null" ]]
+                container_state=$(docker ps -a --filter name="$container_name" --format=json | yq '.State' -r)
+                if [[ -z "$container_state" ]]
                 then
                         read -q "RUN_UP?It looks like this container hasn't been created yet. Would you like to? [yN] "
                         if [ "$RUN_UP" = "y" ]

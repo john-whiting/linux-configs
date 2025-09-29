@@ -9,7 +9,7 @@ source ~/.zplug/init.zsh
 zplug "plugins/git", from:oh-my-zsh
 
 # Enhancd
-zplug "b4b4r07/enhancd", use:init.sh
+# zplug "b4b4r07/enhancd", use:init.sh
 
 ###############
 # Final Setup #
