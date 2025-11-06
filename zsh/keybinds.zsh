@@ -30,5 +30,9 @@ if [[ $- == *i* ]]; then
 
 	zle     -N   fzy-history-widget
 	bindkey '^R' fzy-history-widget
+
+  autoload edit-command-line
+  zle -N edit-command-line
+  bindkey '^X^e' edit-command-line
 fi
 
